@@ -1,0 +1,6 @@
+name: New Environment
+values:
+  - key: BASE
+    value: 'http://localhost:3333/'
+    description: s
+color: 120
