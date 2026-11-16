@@ -70,9 +70,10 @@ export default async function bookingRoutes(app: FastifyInstance) {
           }
      })
 
-     app.patch<{ Params: { id: string }}>('/agendamentos/:id', async (req, res) => {
+     app.patch<{ Params: { id: string } }>('/agendamentos/:id', async (req, res) => {
           try {
-               if (!Number.isInteger(req.params.id) || parseInt(req.params.id) <= 0) {
+               const id = Number(req.params.id)
+               if (!Number.isInteger(id) || Number(id) <= 0) {
                     return res.code(400).send({
                          title: 'Identificador inválido',
                          message: 'O ID do agendamento informado não é válido.'
@@ -80,8 +81,15 @@ export default async function bookingRoutes(app: FastifyInstance) {
                }
 
                const itemChanged = await db.orm.public.Booking.where({
-                    id: Number(req.params.id)
+                    id: id
                }).update({ status: 'CANCELADO' })
+
+               if (itemChanged === null) {
+                    return res.code(404).send({
+                         success: false,
+                         message: 'Agendamento não encontrado'
+                    })
+               }
 
                return res.code(200).send({
                     success: true,

@@ -8,6 +8,6 @@ export type Booking = {
      phone: string
      plate: string
      dealership: string
-     id: string
+     id: number
      moto: string
 }
