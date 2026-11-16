@@ -25,7 +25,7 @@ Node.js · Fastify · PostgreSQL · Prisma 8
 **Implementado**
 - [x] Criar agendamento (valida data `AAAA-MM-DD`, hora de 8 a 17, data não passada)
 - [x] Listar agendamentos
-- [x] Alterar status (`PATCH`), incluindo cancelamento, com até 1 hora de antedência
+- [x] Alterar status `PATCH`, incluindo cancelamento, com até 1 hora de antedência
 
 **Planejado**
 - [ ] Teste de concorrência (10 requisições simultâneas ao mesmo horário: 1 sucesso, 9 × 409)
