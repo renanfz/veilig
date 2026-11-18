@@ -1,0 +1,247 @@
+VEILIG - RASCUNHO DAS TELAS (mobile first)
+==========================================
+
+Rotas do front:
+  /agendar            Etapa 1 (dados) e etapa 2 (data e horário)
+  /agendar/sucesso    Feedback com resumo da reserva
+  /minhas-reservas    Consulta por placa + telefone e cancelamento
+
+
+------------------------------------------
+TELA 1: AGENDAR, ETAPA 1 (DADOS)
+------------------------------------------
+
+┌──────────────────────────────────────┐
+│  VEILIG                              │
+├──────────────────────────────────────┤
+│  Agendar revisão          Etapa 1 de 2│
+│  [██████████░░░░░░░░░░]              │
+│                                      │
+│  Concessionária                      │
+│  ┌────────────────────────────────┐  │
+│  │ Selecione...                 ▼ │  │
+│  └────────────────────────────────┘  │
+│                                      │
+│  Tipo de revisão                     │
+│  ┌────────────────────────────────┐  │
+│  │ Selecione...                 ▼ │  │
+│  └────────────────────────────────┘  │
+│                                      │
+│  Nome completo                       │
+│  ┌────────────────────────────────┐  │
+│  │                                │  │
+│  └────────────────────────────────┘  │
+│                                      │
+│  Telefone                            │
+│  ┌────────────────────────────────┐  │
+│  │ (00) 00000-0000                │  │
+│  └────────────────────────────────┘  │
+│                                      │
+│  Placa                               │
+│  ┌────────────────────────────────┐  │
+│  │ ABC1D23                        │  │
+│  └────────────────────────────────┘  │
+│                                      │
+│  ┌────────────────────────────────┐  │
+│  │          CONTINUAR             │  │
+│  └────────────────────────────────┘  │
+│        (desabilitado até preencher)  │
+│                                      │
+│  Já agendou? Ver minhas reservas →   │
+└──────────────────────────────────────┘
+
+Notas:
+  - Máscara no telefone; placa em maiúsculas automaticamente.
+  - Ao voltar da etapa 2, os dados continuam preenchidos
+    (estado guardado no componente pai).
+
+
+------------------------------------------
+TELA 2: AGENDAR, ETAPA 2 (DATA E HORÁRIO)
+------------------------------------------
+
+┌──────────────────────────────────────┐
+│  VEILIG                              │
+├──────────────────────────────────────┤
+│  ← Voltar                 Etapa 2 de 2│
+│  [████████████████████]              │
+│                                      │
+│  Escolha o dia                       │
+│  ┌────────────────────────────────┐  │
+│  │  ‹      Dezembro 2026       ›  │  │
+│  │  D   S   T   Q   Q   S   S     │  │
+│  │  ·   ·   1   2   3   4   5     │  │
+│  │  6   7   8   9  10  11  12     │  │
+│  │ 13  14  15  16  17  18  19     │  │
+│  │ [20] 21  22  23  24  25  26    │  │
+│  │ 27  28  29  30  31   ·   ·     │  │
+│  └────────────────────────────────┘  │
+│  (dias passados esmaecidos)          │
+│                                      │
+│  Horários em 20/12                   │
+│  ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐ │
+│  │ 8:00 │ │ 9:00 │ │10:00 │ │11:00 │ │
+│  └──────┘ └──────┘ └──────┘ └──────┘ │
+│  ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐ │
+│  │12:00 │ │13:00 │ │14:00 │ │15:00 │ │
+│  └──────┘ └──────┘ └──────┘ └──────┘ │
+│  ┌──────┐ ┌──────┐                   │
+│  │16:00 │ │17:00 │                   │
+│  └──────┘ └──────┘                   │
+│  (ocupados: cinza e desabilitados)   │
+│                                      │
+├──────────────────────────────────────┤
+│  Concessionária X · 20/12 · 10:00    │
+│  ┌────────────────────────────────┐  │
+│  │     CONFIRMAR AGENDAMENTO      │  │
+│  └────────────────────────────────┘  │
+└──────────────────────────────────────┘
+
+Estados da etapa 2 (aparecem no lugar da grade de horários):
+
+  Carregando:   Buscando horários...
+
+  Dia lotado:   Sem horários neste dia.
+                Tente outra data.
+
+  Erro 409:     ┌────────────────────────────────┐
+                │ ⚠ Esse horário acabou de ser   │
+                │   reservado. Escolha outro.    │
+                └────────────────────────────────┘
+                (a grade recarrega, seleção limpa)
+
+Fonte dos dados:
+  GET /dealerships/:dealershipId/availability?date=AAAA-MM-DD
+  -> availableHours: [8, 10, 11, ...]
+  Horário não presente na lista = botão desabilitado.
+
+Cuidado:
+  Data sempre como texto AAAA-MM-DD. Não usar toISOString()
+  para montar a data (converte para UTC e pode voltar um dia).
+
+
+------------------------------------------
+TELA 3: SUCESSO
+------------------------------------------
+
+┌──────────────────────────────────────┐
+│  VEILIG                              │
+├──────────────────────────────────────┤
+│                                      │
+│               ✔                      │
+│       Agendamento confirmado!        │
+│                                      │
+│  ┌────────────────────────────────┐  │
+│  │ Concessionária X               │  │
+│  │ Data:    20/12/2026            │  │
+│  │ Horário: 10:00                 │  │
+│  │ Revisão: [tipo]                │  │
+│  │ Placa:   ABC1D23               │  │
+│  └────────────────────────────────┘  │
+│                                      │
+│  ┌────────────────────────────────┐  │
+│  │      VER MINHAS RESERVAS       │  │
+│  └────────────────────────────────┘  │
+│  ┌────────────────────────────────┐  │
+│  │      NOVO AGENDAMENTO          │  │
+│  └────────────────────────────────┘  │
+└──────────────────────────────────────┘
+
+Nota: não redirecionar sozinho; a pessoa precisa ler o resumo.
+
+
+------------------------------------------
+TELA 4: MINHAS RESERVAS (CONSULTA)
+------------------------------------------
+
+┌──────────────────────────────────────┐
+│  VEILIG                              │
+├──────────────────────────────────────┤
+│  Minhas reservas                     │
+│                                      │
+│  Placa                               │
+│  ┌────────────────────────────────┐  │
+│  │ ABC1D23                        │  │
+│  └────────────────────────────────┘  │
+│  Telefone                            │
+│  ┌────────────────────────────────┐  │
+│  │ (00) 00000-0000                │  │
+│  └────────────────────────────────┘  │
+│  ┌────────────────────────────────┐  │
+│  │           CONSULTAR            │  │
+│  └────────────────────────────────┘  │
+└──────────────────────────────────────┘
+
+Nota: sem login, a consulta combina placa + telefone.
+Opcional: preencher a placa com o que ficou salvo no navegador.
+
+
+------------------------------------------
+TELA 4b: MINHAS RESERVAS (RESULTADO)
+------------------------------------------
+
+┌──────────────────────────────────────┐
+│  VEILIG                              │
+├──────────────────────────────────────┤
+│  Reservas da placa ABC1D23           │
+│                                      │
+│  ┌────────────────────────────────┐  │
+│  │ 20/12/2026 · 10:00   [ATIVO]   │  │
+│  │ Concessionária X               │  │
+│  │ Revisão: [tipo]                │  │
+│  │              [ Cancelar ]      │  │
+│  └────────────────────────────────┘  │
+│                                      │
+│  ┌────────────────────────────────┐  │
+│  │ 05/12/2026 · 14:00 [CANCELADO] │  │
+│  │ Concessionária Y               │  │
+│  │ Revisão: [tipo]                │  │
+│  └────────────────────────────────┘  │
+│                                      │
+│  Sem resultados:                     │
+│  "Nenhuma reserva para esses         │
+│   dados."  [ Novo agendamento ]      │
+└──────────────────────────────────────┘
+
+Modal de confirmação ao clicar em Cancelar:
+
+        ┌──────────────────────────┐
+        │ Cancelar reserva?        │
+        │                          │
+        │ 20/12 às 10:00           │
+        │ Concessionária X         │
+        │                          │
+        │ [ Voltar ]  [ Cancelar ] │
+        └──────────────────────────┘
+
+Depois de cancelar: o card troca a etiqueta para [CANCELADO]
+e o botão some, sem recarregar a página.
+
+Backend necessário:
+  GET /bookings/lookup?plate=...&phone=...
+  (devolve só as reservas daquela pessoa; o GET /bookings atual
+  devolve tudo e não deve ser usado pelo front)
+
+
+------------------------------------------
+NAVEGAÇÃO
+------------------------------------------
+
+/agendar (etapa 1) ──► (etapa 2) ──► /agendar/sucesso
+       ▲                                  │
+       │                                  ▼
+       └──────── Novo agendamento    /minhas-reservas
+                                          ▲
+ link "Já agendou?" na etapa 1 ───────────┘
+
+
+------------------------------------------
+ORDEM DE CONSTRUÇÃO
+------------------------------------------
+
+1. Etapa 1 + etapa 2 + sucesso, ligados à API
+2. Rota de consulta por placa + telefone no backend
+3. Tela Minhas reservas
+
+Limitação a registrar no README: sem login, quem souber placa e
+telefone consegue ver e cancelar as reservas.

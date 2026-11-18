@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/http/server.ts",
     "test": "echo \"Error: no test specified\" && exit 1",
+    "test:concurrency": "node scripts/concurrency-test.mjs",
     "contract:emit": "prisma contract emit",
     "studio": "node -e \"require('dotenv').config(); require('child_process').execSync('npx prisma@prev studio --url ' + process.env.DATABASE_URL, { cwd: '..', stdio: 'inherit' })\""
   },

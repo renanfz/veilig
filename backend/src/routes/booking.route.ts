@@ -3,6 +3,9 @@
 import type { FastifyInstance } from 'fastify'
 import { db } from '../prisma/db'
 import { Booking } from '../types'
+import { SLOTS } from '../config/slots'
+import { validDate } from '../utils/defs'
+import { availableMemory } from 'node:process'
 
 
 //
@@ -23,6 +26,61 @@ export default async function bookingRoutes(app: FastifyInstance) {
           }
 
      })
+
+     app.get<{
+          Params: { dealershipId: string }
+          Querystring: { date: string }
+     }>('/dealerships/:dealershipId/availability', async (req, res) => {
+
+          const id = Number(req.params.dealershipId)
+          const date = String(req.query.date)
+
+          try {
+               if (!Number.isInteger(id) || id <= 0) {
+                    return res.code(400).send({
+                         success: false,
+                         message: 'O ID da concessionária informado não é válido.'
+                    })
+               }
+
+               if (!validDate(date)) {
+                    return res.code(400).send({
+                         success: false,
+                         message: 'A data informada não é válida.'
+                    })
+               }
+
+               // CONFIRMAR a sintaxe: copie o padrão da sua rota de criar
+               const dealership = await db.orm.public.Dealership.where({ id }).first()
+
+               if (!dealership) {
+                    return res.code(404).send({
+                         success: false,
+                         message: 'Concessionária não encontrada.'
+                    })
+               }
+
+               const bookings = await db.orm.public.Booking.where({
+                    dealershipId: id, date, status: 'ATIVO'
+               }).select('hour').all()
+
+               const occupied = bookings.map(b => b.hour)
+               const free = SLOTS.filter(h => !occupied.includes(h))
+
+               return res.send({
+                    success: true,
+                    data: { date, dealershipId: id, availableHours: free }
+               })
+          } catch (error) {
+               app.log.error(error)
+
+               return res.code(500).send({
+                    success: false,
+                    message: 'Erro ao buscar horários.'
+               })
+          }
+     })
+
 
      app.post<{ Body: Booking }>('/agenda', async (req, res) => {
           try {
