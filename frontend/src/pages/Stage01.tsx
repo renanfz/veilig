@@ -1,18 +1,48 @@
+import { useState } from "react"
 import { Header } from "../components/Header"
+import { maskLicensePlate, maskPhone } from "../service/inputMasks"
+import { useQuery } from "@tanstack/react-query"
+
+type Moto = {
+     id: string
+     moto: string
+}
 
 export const Stage01 = () => {
+     const [isFormComplete, setIsFormComplete] = useState(false)
+
+     const { data, isLoading: loadingMotos, error: motosError } = useQuery({
+          queryKey: ['motos'],
+          queryFn: async () => {
+               const response = await fetch('http://localhost:3333/motos')
+
+               if (!response.ok) {
+                    throw new Error('Erro ao buscar motos')
+               }
+               return response.json()
+          },
+     })
+
+     if (loadingMotos) return <p>Carregando dados...</p>
+     if (motosError) return <p>Erro ao carregar dados</p>
+
      return (
           <>
                {/* border border-white -mt-2.5 bg-white rounded-2xl */}
                <Header></Header>
-               <div className="lg:max-w-150 mx-auto ">
+               <div className="lg:max-w-150 mx-auto">
                     <main>
-                         <section className="p-5">
+                         <section className="p-5 pb-8">
                               Seja bem-vindo ao agendamento online de serviços da Veilig!
 
                               {/* Por favor, preencha as informações abaixo corretamente e selecione o melhor horário para a sua manutenção. 🔧 */}
                          </section>
-                         <form method="post" className="grid grid-cols-1 gap-5 px-5 pb-8 min-[550px]:grid-cols-2">
+                         <form
+                              method="post"
+                              onChange={(event) => setIsFormComplete(event.currentTarget.checkValidity())}
+                              onReset={() => setIsFormComplete(false)}
+                              className="grid grid-cols-1 gap-5 px-5 pb-8 min-[550px]:grid-cols-2"
+                         >
                               <div>
                                    <label htmlFor="nome" className="mb-2 block font-normal">
                                         Nome completo
@@ -33,6 +63,9 @@ export const Stage01 = () => {
                                         type="tel"
                                         placeholder="ex: (00) 00000-0000"
                                         className="h-11 w-full rounded-lg border border-gray-300 px-2.5"
+                                        onChange={(event) => {
+                                             event.currentTarget.value = maskPhone(event.currentTarget.value)
+                                        }}
                                         required
                                    />
                               </div>
@@ -46,6 +79,9 @@ export const Stage01 = () => {
                                         type="text"
                                         placeholder="ABC1D23"
                                         className="h-11 w-full rounded-lg border border-gray-300 px-2.5 uppercase"
+                                        onChange={(event) => {
+                                             event.currentTarget.value = maskLicensePlate(event.currentTarget.value)
+                                        }}
                                         required
                                    />
                               </div>
@@ -61,8 +97,8 @@ export const Stage01 = () => {
                                         required
                                    >
                                         <option value="" disabled>Selecione...</option>
-                                        <option value="concessionaria-1">Concessionária 1</option>
-                                        <option value="concessionaria-2">Concessionária 2</option>
+                                        <option value="JUNDIAI">Jundiaí</option>
+                                        <option value="CAMPINAS">Campinas</option>
                                    </select>
                               </div>
                               <div>
@@ -76,9 +112,13 @@ export const Stage01 = () => {
                                         defaultValue=""
                                         required
                                    >
-                                        <option value="" disabled></option>
-                                        <option value="concessionaria-1">Concessionária 1</option>
-                                        <option value="concessionaria-2">Concessionária 2</option>
+                                        <option value="" disabled>Selecione um modelo</option>
+
+                                        {data?.map((m: any) => (
+                                             <option key={m.id} value={m.name}>
+                                                  {m.name}
+                                             </option>
+                                        ))}
                                    </select>
                               </div>
 
@@ -101,8 +141,10 @@ export const Stage01 = () => {
 
 
 
-                              <footer>
-
+                              <footer className="mt-3">
+                                   <div className="h-1.5 bg-gray-100 mb-4 w-full rounded-md">
+                                        <div className="h-1.5 bg-[#0052A1] w-1/3 rounded-md"></div>
+                                   </div>
                                    <div className="flex gap-2 min-[550px]:col-span-2">
 
                                         <button
@@ -114,15 +156,16 @@ export const Stage01 = () => {
                                         </button>
                                         <button
                                              type="submit"
-                                             
-                                             className={`h-11 w-full rounded-xl bg-[#0052A1] text-white`}
+                                             disabled={!isFormComplete}
+                                             className={`h-11 w-full rounded-xl text-white disabled:cursor-not-allowed ${isFormComplete ? "bg-[#0052A1]" : "bg-[#7FA8D0]"
+                                                  }`}
                                         >
                                              Ver datas
                                         </button>
                                    </div>
 
                                    <p className="text-center min-[550px]:col-span-2 my-4">
-                                        <a href="/minhas-reservas" className="hover:underline">
+                                        <a href="/minhas-reservas" className="hover:underline text-gray-500">
                                              Já agendou? Ver minhas reservas →
                                         </a>
                                    </p>
