@@ -2,16 +2,25 @@ import { useState } from "react"
 import { Header } from "../components/Header"
 import { maskLicensePlate, maskPhone } from "../service/inputMasks"
 import { useQuery } from "@tanstack/react-query"
-
-type Moto = {
-     id: string
-     moto: string
-}
+import { useNavigate } from "react-router-dom"
+import { useContractForm } from "../context/ContractFormContext"
+import type { Moto } from "../types"
 
 export const Stage01 = () => {
-     const [isFormComplete, setIsFormComplete] = useState(false)
+     const { formData, updateFormData, resetFormData } = useContractForm()
+     const navigate = useNavigate()
+     const [isFormComplete, setIsFormComplete] = useState(() =>
+          Boolean(
+               formData.name &&
+               formData.phone &&
+               formData.plate &&
+               formData.dealershipId !== null &&
+               formData.motoId !== null &&
+               formData.inspectionType,
+          ),
+     )
 
-     const { data, isLoading: loadingMotos, error: motosError } = useQuery({
+     const { data: motos = [], isLoading: loadingMotos, error: motosError } = useQuery<Moto[]>({
           queryKey: ['motos'],
           queryFn: async () => {
                const response = await fetch('http://localhost:3333/motos')
@@ -19,7 +28,7 @@ export const Stage01 = () => {
                if (!response.ok) {
                     throw new Error('Erro ao buscar motos')
                }
-               return response.json()
+               return response.json() as Promise<Moto[]>
           },
      })
 
@@ -39,8 +48,16 @@ export const Stage01 = () => {
                          </section>
                          <form
                               method="post"
+                              onSubmit={(event) => {
+                                   event.preventDefault()
+                                   navigate("/agenda")
+                              }}
                               onChange={(event) => setIsFormComplete(event.currentTarget.checkValidity())}
-                              onReset={() => setIsFormComplete(false)}
+                              onReset={(event) => {
+                                   event.preventDefault()
+                                   resetFormData()
+                                   setIsFormComplete(false)
+                              }}
                               className="grid grid-cols-1 gap-5 px-5 pb-8 min-[550px]:grid-cols-2"
                          >
                               <div>
@@ -52,6 +69,8 @@ export const Stage01 = () => {
                                         name="nome"
                                         type="text"
                                         className="h-11 w-full rounded-lg border border-gray-300 px-2.5"
+                                        value={formData.name}
+                                        onChange={(event) => updateFormData({ name: event.target.value })}
                                         required
                                    />
                               </div>
@@ -63,8 +82,9 @@ export const Stage01 = () => {
                                         type="tel"
                                         placeholder="ex: (00) 00000-0000"
                                         className="h-11 w-full rounded-lg border border-gray-300 px-2.5"
+                                        value={formData.phone}
                                         onChange={(event) => {
-                                             event.currentTarget.value = maskPhone(event.currentTarget.value)
+                                             updateFormData({ phone: maskPhone(event.target.value) })
                                         }}
                                         required
                                    />
@@ -79,8 +99,9 @@ export const Stage01 = () => {
                                         type="text"
                                         placeholder="ABC1D23"
                                         className="h-11 w-full rounded-lg border border-gray-300 px-2.5 uppercase"
+                                        value={formData.plate}
                                         onChange={(event) => {
-                                             event.currentTarget.value = maskLicensePlate(event.currentTarget.value)
+                                             updateFormData({ plate: maskLicensePlate(event.target.value) })
                                         }}
                                         required
                                    />
@@ -93,12 +114,17 @@ export const Stage01 = () => {
                                         id="concessionaria"
                                         name="concessionaria"
                                         className="h-11 w-full rounded-lg border border-gray-300 px-2.5"
-                                        defaultValue=""
+                                        value={formData.dealershipId ?? ""}
+                                        onChange={(event) => updateFormData({
+                                             dealershipId: event.target.value ? Number(event.target.value) : null,
+                                             date: null,
+                                             hour: null,
+                                        })}
                                         required
                                    >
                                         <option value="" disabled>Selecione...</option>
-                                        <option value="JUNDIAI">Jundiaí</option>
-                                        <option value="CAMPINAS">Campinas</option>
+                                        <option value="1">Jundiaí</option>
+                                        <option value="2">Campinas</option>
                                    </select>
                               </div>
                               <div>
@@ -109,14 +135,17 @@ export const Stage01 = () => {
                                         id="modelo"
                                         name="modelo"
                                         className="h-11 w-full rounded-lg border border-gray-300 px-2.5"
-                                        defaultValue=""
+                                        value={formData.motoId ?? ""}
+                                        onChange={(event) => updateFormData({
+                                             motoId: event.target.value ? Number(event.target.value) : null,
+                                        })}
                                         required
                                    >
                                         <option value="" disabled>Selecione um modelo</option>
 
-                                        {data?.map((m: any) => (
-                                             <option key={m.id} value={m.name}>
-                                                  {m.name}
+                                        {motos.map((moto) => (
+                                             <option key={moto.id} value={moto.id}>
+                                                  {moto.name}
                                              </option>
                                         ))}
                                    </select>
@@ -130,7 +159,15 @@ export const Stage01 = () => {
                                         id="tipo-revisao"
                                         name="tipoRevisao"
                                         className="h-11 w-full rounded-lg border border-gray-300 px-2.5"
-                                        defaultValue=""
+                                        value={formData.inspectionType ?? ""}
+                                        onChange={(event) => updateFormData({
+                                             inspectionType:
+                                                  event.target.value === "TEMPO"
+                                                       ? "TEMPO"
+                                                       : event.target.value === "KM"
+                                                            ? "KM"
+                                                            : null,
+                                        })}
                                         required
                                    >
                                         <option value="" disabled>Selecione...</option>
@@ -145,15 +182,9 @@ export const Stage01 = () => {
                                    <div className="h-1.5 bg-gray-100 mb-4 w-full rounded-md">
                                         <div className="h-1.5 bg-[#0052A1] w-1/3 rounded-md"></div>
                                    </div>
-                                   <div className="flex gap-2 min-[550px]:col-span-2">
+                                   <div className="flex gap-2 min-[550px]:col-span-2 justify-end">
 
-                                        <button
-                                             type="reset"
-
-                                             className="h-11 w-full rounded-xl bg-gray-100"
-                                        >
-                                             Cancelar
-                                        </button>
+                                        
                                         <button
                                              type="submit"
                                              disabled={!isFormComplete}

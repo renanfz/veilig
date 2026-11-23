@@ -281,15 +281,14 @@ export function AvailabilityCalendar({
                       },
                     )}
                     aria-pressed={isSelected}
-                    className={`flex aspect-square min-h-10 w-full items-center justify-center rounded-full border-2 border-transparent bg-white text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
-                      isSelected
-                        ? "ring-1 ring-[#0052A1] font-semibold text-[#0052A1]"
-                        : isPast
-                          ? "cursor-not-allowed text-gray-400"
-                          : isToday
-                            ? "font-semibold text-gray-900 ring-1 ring-gray-400 hover:bg-gray-100"
-                            : "text-gray-800 hover:bg-gray-100"
-                    }`}
+                    className={`flex aspect-square min-h-10 w-full items-center justify-center rounded-full border-2 border-transparent bg-white text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${isSelected
+                      ? "ring-1 ring-[#0052A1] font-semibold text-[#0052A1]"
+                      : isPast
+                        ? "cursor-not-allowed text-gray-400"
+                        : isToday
+                          ? "font-semibold text-gray-900 ring-1 ring-gray-400 hover:bg-gray-100"
+                          : "text-gray-800 hover:bg-gray-100"
+                      }`}
                   >
                     {day.day}
                   </button>
@@ -301,13 +300,15 @@ export function AvailabilityCalendar({
       </div>
 
       <div>
-        <h2 className="px-4 py-2 font-semibold text-gray-900">
-          Horários em {" "}
-          {selectedDateValue.toLocaleDateString("pt-BR", {
+        <span className="flex items-center">
+          <h2 className="pl-4 px-2 py-2 font-normal text-gray-900">
+            Horários em
+          </h2>
+          <p className="font-semibold">{selectedDateValue.toLocaleDateString("pt-BR", {
             day: "2-digit",
             month: "2-digit",
-          })}
-        </h2>
+          })}</p>
+        </span>
         <div className="min-h-28 roun d-xl bg-white p-4 sm:p-5">
           {isLoading ? (
             <div
@@ -341,11 +342,10 @@ export function AvailabilityCalendar({
                     onClick={() => selectHour(hour)}
                     aria-label={`Selecionar horário ${String(hour).padStart(2, "0")}:00`}
                     aria-pressed={isSelected}
-                    className={`p-2 rounded-lg text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
-                      isSelected
-                        ? "bg-gray-100 font-semibold text-[#0052A1] "
-                        : "bg-gray-100 font-normal text-gray-800 hover:bg-gray-200/70"
-                    }`}
+                    className={`p-2 rounded-lg text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${isSelected
+                      ? "bg-gray-100 font-semibold text-[#0052A1] "
+                      : "bg-gray-100 font-normal text-gray-800 hover:bg-gray-200/70"
+                      }`}
                   >
                     {String(hour).padStart(2, "0")}:00
                   </button>

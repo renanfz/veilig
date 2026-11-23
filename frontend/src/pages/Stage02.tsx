@@ -1,9 +1,20 @@
-import { useState } from "react"
 import { Header } from "../components/Header"
-import { useQuery } from "@tanstack/react-query"
 import { AvailabilityCalendar } from "../components/AvailabilityCalendar"
+import { useNavigate } from "react-router-dom"
+import { useContractForm } from "../context/ContractFormContext"
 
 export function Stage02() {
+     const { formData, updateFormData } = useContractForm()
+     const navigate = useNavigate()
+
+     function formatLocalDate(date: Date): string {
+          const year = date.getFullYear()
+          const month = String(date.getMonth() + 1).padStart(2, "0")
+          const day = String(date.getDate()).padStart(2, "0")
+
+          return `${year}-${month}-${day}`
+     }
+
      return (
           <>
                <Header></Header>
@@ -11,6 +22,7 @@ export function Stage02() {
                     <div className="flex items-center max-w-112.5 mx-auto">
                          <button
                               type="button"
+                              onClick={() => navigate("/")}
                               className="flex h-11 w-11 items-center justify-center rounded-full text-gray-700 transition hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052A1] m-1 mt-3"
                          >
                               <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5">
@@ -24,15 +36,43 @@ export function Stage02() {
                                    />
                               </svg>
                          </button>
-                         <h2 className=" mt-1.5 text-lg font-semibold text-gray-900">Escolha o dia</h2>
+                         <h2 className=" mt-1.5  text-gray-900">Escolha o dia</h2>
                     </div>
 
 
-                    <AvailabilityCalendar dealershipId={1}></AvailabilityCalendar>
+                    {formData.dealershipId === null ? (
+                         <p role="alert" className="m-4 text-center text-gray-600">
+                              Preencha os dados da primeira etapa para escolher um horário.
+                         </p>
+                    ) : (
+                         <AvailabilityCalendar
+                              dealershipId={formData.dealershipId}
+                              initialDate={formData.date ? formatLocalDate(formData.date) : undefined}
+                              onSelectSlot={(date, hour) =>
+                                   updateFormData({
+                                        date: new Date(`${date}T00:00:00`),
+                                        hour,
+                                   })
+                              }
+                         />
+                    )}
                </div>
-               <div>
-                    <p>{}</p>
+               <div className="flex flex-col items-center w-full mb-8 gap-3">
+                    <div>
+                         {formData.name && (
+                              <p className="mx-auto max-w-112.5 px-4 py-2 text-sm text-gray-600">
+                                   Agendamento para {formData.name.toLocaleUpperCase()}
+                                   {formData.date && formData.hour !== null
+                                        ? ` em ${formData.date.toLocaleDateString("pt-BR")} às ${String(formData.hour).padStart(2, "0")}:00`
+                                        : ""}
+                              </p>
+                         )}
+                    </div>
+                    {formData.dealershipId !== null && (<div>
+                         <button className="p-3 px-5 bg-[#0052A1] rounded-2xl w-full text-white">Salvar</button>
+                    </div>)}
                </div>
+
           </>
      )
 }

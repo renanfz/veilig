@@ -7,6 +7,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
 import { Stage02 } from './pages/Stage02.tsx'
+import { ContractFormProvider } from './context/ContractFormContext.tsx'
 
 const queryClient = new QueryClient()
 const router = createBrowserRouter([
@@ -19,7 +20,9 @@ const router = createBrowserRouter([
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
+      <ContractFormProvider>
+        <RouterProvider router={router} />
+      </ContractFormProvider>
     </QueryClientProvider>
   </StrictMode>,
 )
