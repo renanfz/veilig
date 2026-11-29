@@ -68,7 +68,7 @@ export const Stage01 = () => {
                                         id="nome"
                                         name="nome"
                                         type="text"
-                                        className="h-11 w-full rounded-lg border border-gray-300 px-2.5"
+                                        className="h-11 w-full rounded-lg border border-gray-300 px-2.5 transition duration-150 ease-[ease]"
                                         value={formData.name}
                                         onChange={(event) => updateFormData({ name: event.target.value })}
                                         required
@@ -178,10 +178,7 @@ export const Stage01 = () => {
 
 
 
-                              <footer className="mt-3">
-                                   <div className="h-1.5 bg-gray-100 mb-4 w-full rounded-md">
-                                        <div className="h-1.5 bg-[#0052A1] w-1/3 rounded-md"></div>
-                                   </div>
+                              <footer className="mt-2">
                                    <div className="flex gap-2 min-[550px]:col-span-2 justify-end">
 
                                         

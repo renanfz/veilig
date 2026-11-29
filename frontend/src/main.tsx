@@ -7,6 +7,8 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
 import { Stage02 } from './pages/Stage02.tsx'
+import { Feedback } from './pages/Feedback.tsx'
+import { MyBookings } from './pages/MyBookings.tsx'
 import { ContractFormProvider } from './context/ContractFormContext.tsx'
 
 const queryClient = new QueryClient()
@@ -14,7 +16,10 @@ const router = createBrowserRouter([
   {
     path: '/',
     element: <App />,
-  }, { path: '/agenda', element: <Stage02/> }
+  },
+  { path: '/agenda', element: <Stage02 /> },
+  { path: '/agendar/sucesso', element: <Feedback /> },
+  { path: '/minhas-reservas', element: <MyBookings /> },
 ])
 
 createRoot(document.getElementById('root')!).render(

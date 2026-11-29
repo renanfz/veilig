@@ -11,10 +11,14 @@ import { availableMemory } from 'node:process'
 //
 export default async function bookingRoutes(app: FastifyInstance) {
 
-     app.get<{ Params: { hour: string } }>('/bookings', async (req, res) => {
+     app.get('/bookings', async (_req, res) => {
 
           try {
-               const bookings = await db.orm.public.Booking.all()
+               const bookings = await db.orm.public.Booking
+                    .select('id', 'date', 'hour', 'inspectionType', 'plate', 'status')
+                    .include('moto', (moto) => moto.select('name'))
+                    .include('dealership', (dealership) => dealership.select('name'))
+                    .all()
                return res.send(bookings)
           } catch (error) {
                app.log.error(error)

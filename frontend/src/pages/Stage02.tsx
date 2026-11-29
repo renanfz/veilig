@@ -1,11 +1,40 @@
+import { useState } from "react"
 import { Header } from "../components/Header"
 import { AvailabilityCalendar } from "../components/AvailabilityCalendar"
 import { useNavigate } from "react-router-dom"
 import { useContractForm } from "../context/ContractFormContext"
 
+interface BookingPayload {
+     date: string
+     hour: number
+     dealershipId: number
+     inspectionType: "TEMPO" | "KM"
+     motoId: number
+     name: string
+     phone: string
+     plate: string
+}
+
+type CreateBookingResponse =
+     | { success: true; data: unknown }
+     | { success: false; message?: string }
+
+function isCreateBookingResponse(payload: unknown): payload is CreateBookingResponse {
+     if (typeof payload !== "object" || payload === null || !("success" in payload)) {
+          return false
+     }
+
+     if (payload.success === false) {
+          return !("message" in payload) || typeof payload.message === "string"
+     }
+
+     return payload.success === true && "data" in payload
+}
+
 export function Stage02() {
      const { formData, updateFormData } = useContractForm()
      const navigate = useNavigate()
+     const [isSubmitting, setIsSubmitting] = useState(false)
 
      function formatLocalDate(date: Date): string {
           const year = date.getFullYear()
@@ -13,6 +42,62 @@ export function Stage02() {
           const day = String(date.getDate()).padStart(2, "0")
 
           return `${year}-${month}-${day}`
+     }
+
+     async function handleSubmit() {
+          if (
+               isSubmitting ||
+               formData.dealershipId === null ||
+               formData.motoId === null ||
+               formData.inspectionType === null ||
+               formData.date === null ||
+               formData.hour === null
+          ) {
+               return
+          }
+
+          const payload: BookingPayload = {
+               date: formatLocalDate(formData.date),
+               hour: formData.hour,
+               dealershipId: formData.dealershipId,
+               inspectionType: formData.inspectionType,
+               motoId: formData.motoId,
+               name: formData.name,
+               phone: formData.phone,
+               plate: formData.plate,
+          }
+
+          setIsSubmitting(true)
+
+          try {
+               const response = await fetch("http://localhost:3333/agenda", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload),
+               })
+               const result: unknown = await response.json()
+
+               if (!isCreateBookingResponse(result)) {
+                    window.alert("Não foi possível criar a reserva. Tente novamente.")
+                    return
+               }
+
+               if (!result.success) {
+                    window.alert(result.message || "Não foi possível criar a reserva. Tente novamente.")
+                    return
+               }
+
+               if (!response.ok) {
+                    window.alert("Não foi possível criar a reserva. Tente novamente.")
+                    return
+               }
+
+               navigate("/agendar/sucesso")
+          } catch {
+               window.alert("Não foi possível criar a reserva. Tente novamente.")
+          } finally {
+               setIsSubmitting(false)
+          }
      }
 
      return (
@@ -69,7 +154,14 @@ export function Stage02() {
                          )}
                     </div>
                     {formData.dealershipId !== null && (<div>
-                         <button className="p-3 px-5 bg-[#0052A1] rounded-2xl w-full text-white">Salvar</button>
+                         <button
+                              type="button"
+                              onClick={handleSubmit}
+                              disabled={isSubmitting || formData.date === null || formData.hour === null}
+                              className="p-3 px-5 bg-[#0052A1] rounded-2xl w-full text-white disabled:cursor-not-allowed disabled:opacity-60"
+                         >
+                              {isSubmitting ? "Salvando..." : "Salvar"}
+                         </button>
                     </div>)}
                </div>
 

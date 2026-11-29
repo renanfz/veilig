@@ -200,7 +200,7 @@ export function AvailabilityCalendar({
   return (
     <section className="max-w-112.5 mx-auto">
       <div>
-        <div className="rounded-2xl bg-white p-4 sm:p-4 shadow-md m-3 border border-gray-200">
+        <div className="rounded-2xl bg-white p-2 shadow-md m-3 border border-gray-200">
           <div className="mb-4 flex items-center justify-between">
             <button
               type="button"
@@ -244,7 +244,7 @@ export function AvailabilityCalendar({
           <div
             role="grid"
             aria-label={`Calendário de ${monthLabel}`}
-            className="grid grid-cols-7 gap-1"
+            className="grid grid-cols-7 gap-0.5"
           >
             {WEEKDAYS.map((weekday, index) => (
               <div
