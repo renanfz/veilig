@@ -171,13 +171,13 @@ export function MyBookings() {
      return (
           <>
                <Header />
-               <main className="mx-auto max-w-150 px-5 py-8">
-                    <div className="mb-6 -ml-3 -mt-3 flex items-center gap-1">
+               <main className="page-shell">
+                    <div className="page-header">
                          <button
                               type="button"
                               onClick={() => navigate("/")}
                               aria-label="Voltar ao início"
-                              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-700 transition hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052A1]"
+                              className="back-button"
                          >
                               <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5">
                                    <path
@@ -190,18 +190,18 @@ export function MyBookings() {
                                    />
                               </svg>
                          </button>
-                         <h1 className="text-xl font-semibold text-gray-900">Minhas reservas</h1>
+                         <h1 className="page-title">Minhas reservas</h1>
                     </div>
 
-                    <div className="mb-6">
+                    <div className="filter-group">
                          <label
                               htmlFor="booking-month"
-                              className="mb-2 flex items-center gap-2 font-medium text-gray-700"
+                              className="filter-label"
                          >
                               <svg
                                    aria-hidden="true"
                                    viewBox="0 0 24 24"
-                                   className="h-5 w-5 text-[#0052A1]"
+                                   className="h-5 w-5"
                                    fill="none"
                               >
                                    <rect
@@ -222,19 +222,19 @@ export function MyBookings() {
                               </svg>
                               Filtrar por mês
                          </label>
-                         <div className="flex flex-col gap-2 min-[400px]:flex-row">
+                         <div className="filter-controls">
                               <input
                                    id="booking-month"
                                    type="month"
                                    value={selectedDate}
                                    onChange={(event) => setSelectedDate(event.target.value)}
-                                   className="h-11 min-w-0 flex-1 rounded-lg border border-gray-300 px-3 text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052A1]"
+                                   className="field flex-1"
                               />
                               {selectedDate && (
                                    <button
                                         type="button"
                                         onClick={() => setSelectedDate("")}
-                                        className="min-h-11 rounded-lg border border-gray-300 px-4 font-medium text-gray-700 transition hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052A1]"
+                                        className="button button--secondary"
                                    >
                                         Limpar filtro
                                    </button>
@@ -245,35 +245,35 @@ export function MyBookings() {
                     {isLoading ? (
                          <div
                               role="status"
-                              className="flex flex-col items-center gap-3 py-16 text-gray-600"
+                              className="flex flex-col items-center gap-3 py-16 text-sm text-gray-600"
                          >
                               <span
                                    aria-hidden="true"
-                                   className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-[#0052A1]"
+                                   className="loading-spinner"
                               />
                               <p>Carregando reservas...</p>
                          </div>
                     ) : isError ? (
-                         <section className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center">
-                              <p role="alert" className="text-red-800">
+                         <section className="surface-card state-panel">
+                              <p role="alert" className="notice notice--error">
                                    Não foi possível carregar as reservas. Tente novamente.
                               </p>
                               <button
                                    type="button"
                                    onClick={() => void refetch()}
-                                   className="mt-4 rounded-xl bg-[#0052A1] px-5 py-3 font-medium text-white transition hover:bg-[#004481] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052A1]"
+                                   className="button button--primary mt-4"
                               >
                                    Tentar novamente
                               </button>
                          </section>
                     ) : visibleBookings.length === 0 ? (
-                         <section className="rounded-2xl border border-gray-200 bg-white px-5 py-12 text-center">
-                              <h2 className="text-lg font-semibold text-gray-900">
+                         <section className="surface-card state-panel">
+                              <h2 className="state-panel__title">
                                    {bookings.length === 0
                                         ? "Nenhuma reserva encontrada"
                                         : "Nenhuma reserva neste mês"}
                               </h2>
-                              <p className="mt-2 text-gray-600">
+                              <p className="state-panel__description">
                                    {bookings.length === 0
                                         ? "Quando houver reservas, elas aparecerão nesta página."
                                         : "Escolha outro mês ou limpe o filtro para ver todas as reservas."}
@@ -282,7 +282,7 @@ export function MyBookings() {
                                    <button
                                         type="button"
                                         onClick={() => navigate("/")}
-                                        className="mt-6 rounded-xl bg-[#0052A1] px-5 py-3 font-medium text-white transition hover:bg-[#004481] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052A1]"
+                                        className="button button--primary mt-6"
                                    >
                                         Iniciar agendamento
                                    </button>
@@ -290,7 +290,7 @@ export function MyBookings() {
                                    <button
                                         type="button"
                                         onClick={() => setSelectedDate("")}
-                                        className="mt-6 rounded-xl border border-[#0052A1] px-5 py-3 font-medium text-[#0052A1] transition hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052A1]"
+                                        className="button button--quiet mt-6"
                                    >
                                         Limpar filtro
                                    </button>
@@ -301,46 +301,46 @@ export function MyBookings() {
                               {visibleBookings.map((booking) => (
                                    <li
                                         key={booking.id}
-                                        className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+                                        className="surface-card booking-card"
                                    >
                                         <article>
                                              <div className="flex flex-wrap items-start justify-between gap-3">
-                                                  <p className="text-xl font-semibold text-gray-900">
+                                                  <p className="booking-date">
                                                        {formatBookingDate(booking.date)}
-                                                       <span className="ml-2 text-[#0052A1]">
+                                                       <span className="ml-2 booking-time">
                                                             às {String(booking.hour).padStart(2, "0")}:00
                                                        </span>
                                                   </p>
                                                   <span
-                                                       className={`rounded-full px-3 py-1 text-sm font-medium ${
+                                                       className={`status-pill ${
                                                             booking.status === "ATIVO"
-                                                                 ? "bg-green-100 text-green-800"
-                                                                 : "bg-gray-100 text-gray-600"
+                                                                 ? "status-pill--active"
+                                                                 : "status-pill--cancelled"
                                                        }`}
                                                   >
                                                        {booking.status === "ATIVO" ? "Ativa" : "Cancelada"}
                                                   </span>
                                              </div>
 
-                                             <h2 className="mt-4 text-lg font-semibold text-gray-900">
+                                             <h2 className="booking-model">
                                                   {booking.moto.name}
                                              </h2>
-                                             <dl className="mt-3 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
+                                             <dl className="booking-details">
                                                   <div>
                                                        <dt className="text-gray-500">Concessionária</dt>
-                                                       <dd className="font-medium text-gray-800">
+                                                       <dd>
                                                             {booking.dealership.name}
                                                        </dd>
                                                   </div>
                                                   <div>
                                                        <dt className="text-gray-500">Tipo de inspeção</dt>
-                                                       <dd className="font-medium text-gray-800">
+                                                       <dd>
                                                             {inspectionLabel(booking.inspectionType)}
                                                        </dd>
                                                   </div>
                                                   <div>
                                                        <dt className="text-gray-500">Placa</dt>
-                                                       <dd className="font-medium text-gray-800">
+                                                       <dd>
                                                             {booking.plate}
                                                        </dd>
                                                   </div>
@@ -350,7 +350,7 @@ export function MyBookings() {
                                                        type="button"
                                                        onClick={() => void cancelBooking(booking)}
                                                        disabled={cancelingBookingIds.has(booking.id)}
-                                                       className="mt-5 min-h-11 rounded-xl border border-red-300 px-4 py-2 font-medium text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+                                                       className="button button--danger mt-5"
                                                   >
                                                        {cancelingBookingIds.has(booking.id)
                                                             ? "Cancelando..."

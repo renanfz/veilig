@@ -198,15 +198,14 @@ export function AvailabilityCalendar({
   }
 
   return (
-    <section className="max-w-112.5 mx-auto">
-      <div>
-        <div className="rounded-2xl bg-white p-2 shadow-md m-3 border border-gray-200">
-          <div className="mb-4 flex items-center justify-between">
+    <section className="calendar-shell">
+      <div className="surface-card calendar-card">
+          <div className="calendar-month-header">
             <button
               type="button"
               onClick={() => changeMonth(-1)}
               aria-label="Mês anterior"
-              className="flex h-11 w-11 items-center justify-center rounded-full text-gray-700 transition hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052A1]"
+              className="icon-button"
             >
               <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5">
                 <path
@@ -219,14 +218,14 @@ export function AvailabilityCalendar({
                 />
               </svg>
             </button>
-            <p className="text-base font-semibold capitalize text-gray-900">
+            <p className="calendar-month-label">
               {monthLabel}
             </p>
             <button
               type="button"
               onClick={() => changeMonth(1)}
               aria-label="Próximo mês"
-              className="flex h-11 w-11 items-center justify-center rounded-full text-gray-700 transition hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052A1]"
+              className="icon-button"
             >
               <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5">
                 <path
@@ -244,13 +243,13 @@ export function AvailabilityCalendar({
           <div
             role="grid"
             aria-label={`Calendário de ${monthLabel}`}
-            className="grid grid-cols-7 gap-0.5"
+            className="calendar-grid"
           >
             {WEEKDAYS.map((weekday, index) => (
               <div
                 key={`${weekday}-${index}`}
                 role="columnheader"
-                className="flex h-9 items-center justify-center text-xs font-medium text-gray-500"
+                className="calendar-weekday"
               >
                 {weekday}
               </div>
@@ -266,7 +265,7 @@ export function AvailabilityCalendar({
               const isToday = day.date === today
 
               return (
-                <div key={day.date} role="gridcell" className="flex">
+                <div key={day.date} role="gridcell" className="calendar-day-cell">
                   <button
                     type="button"
                     disabled={isPast}
@@ -281,13 +280,11 @@ export function AvailabilityCalendar({
                       },
                     )}
                     aria-pressed={isSelected}
-                    className={`flex aspect-square min-h-10 w-full items-center justify-center rounded-full border-2 border-transparent bg-white text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${isSelected
-                      ? "ring-1 ring-[#0052A1] font-semibold text-[#0052A1]"
-                      : isPast
-                        ? "cursor-not-allowed text-gray-400"
-                        : isToday
-                          ? "font-semibold text-gray-900 ring-1 ring-gray-400 hover:bg-gray-100"
-                          : "text-gray-800 hover:bg-gray-100"
+                    className={`calendar-day${isSelected
+                      ? " calendar-day--selected"
+                      : isToday
+                        ? " calendar-day--today"
+                        : ""
                       }`}
                   >
                     {day.day}
@@ -296,33 +293,30 @@ export function AvailabilityCalendar({
               )
             })}
           </div>
-        </div>
       </div>
 
       <div>
-        <span className="flex items-center">
-          <h2 className="pl-4 px-2 py-2 font-normal text-gray-900">
+        <h2 className="calendar-hours-heading">
             Horários em
-          </h2>
-          <p className="font-semibold">{selectedDateValue.toLocaleDateString("pt-BR", {
+          <strong>{selectedDateValue.toLocaleDateString("pt-BR", {
             day: "2-digit",
             month: "2-digit",
-          })}</p>
-        </span>
-        <div className="min-h-28 roun d-xl bg-white p-4 sm:p-5">
+          })}</strong>
+        </h2>
+        <div className="availability-panel">
           {isLoading ? (
             <div
               role="status"
               aria-live="polite"
               className="flex min-h-20 items-center justify-center gap-3 text-sm text-gray-600"
             >
-              <span className="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-[#0052A1]" />
+              <span aria-hidden="true" className="loading-spinner" />
               Buscando horários...
             </div>
           ) : errorMessage ? (
             <p
               role="alert"
-              className="rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-800"
+              className="notice notice--error"
             >
               {errorMessage}
             </p>
@@ -342,10 +336,7 @@ export function AvailabilityCalendar({
                     onClick={() => selectHour(hour)}
                     aria-label={`Selecionar horário ${String(hour).padStart(2, "0")}:00`}
                     aria-pressed={isSelected}
-                    className={`p-2 rounded-lg text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${isSelected
-                      ? "bg-gray-100 font-semibold text-[#0052A1] "
-                      : "bg-gray-100 font-normal text-gray-800 hover:bg-gray-200/70"
-                      }`}
+                    className={`time-slot${isSelected ? " time-slot--selected" : ""}`}
                   >
                     {String(hour).padStart(2, "0")}:00
                   </button>

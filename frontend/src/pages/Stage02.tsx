@@ -32,7 +32,7 @@ function isCreateBookingResponse(payload: unknown): payload is CreateBookingResp
 }
 
 export function Stage02() {
-     const { formData, updateFormData } = useContractForm()
+     const { formData, updateFormData, resetFormData } = useContractForm()
      const navigate = useNavigate()
      const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -92,7 +92,14 @@ export function Stage02() {
                     return
                }
 
-               navigate("/agendar/sucesso")
+               navigate("/agendar/sucesso", {
+                    state: {
+                         date: formData.date.toLocaleDateString("pt-BR"),
+                         hour: formData.hour,
+                         plate: formData.plate,
+                    },
+               })
+               resetFormData()
           } catch {
                window.alert("Não foi possível criar a reserva. Tente novamente.")
           } finally {
@@ -103,12 +110,13 @@ export function Stage02() {
      return (
           <>
                <Header></Header>
-               <div className="lg:max-w-150 mx-auto">
-                    <div className="flex items-center max-w-112.5 mx-auto">
+               <main className="page-shell page-shell--booking -mt-2">
+                    <div className="page-header page-shell--narrow">
                          <button
                               type="button"
                               onClick={() => navigate("/")}
-                              className="flex h-11 w-11 items-center justify-center rounded-full text-gray-700 transition hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052A1] m-1 mt-3"
+                              aria-label="Voltar para os dados"
+                              className="back-button"
                          >
                               <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5">
                                    <path
@@ -121,12 +129,12 @@ export function Stage02() {
                                    />
                               </svg>
                          </button>
-                         <h2 className=" mt-1.5  text-gray-900">Escolha o dia</h2>
+                         <h1 className="page-title">Escolha o dia</h1>
                     </div>
 
 
                     {formData.dealershipId === null ? (
-                         <p role="alert" className="m-4 text-center text-gray-600">
+                         <p role="alert" className="my-4 text-center text-sm text-gray-600">
                               Preencha os dados da primeira etapa para escolher um horário.
                          </p>
                     ) : (
@@ -141,11 +149,11 @@ export function Stage02() {
                               }
                          />
                     )}
-               </div>
-               <div className="flex flex-col items-center w-full mb-8 gap-3">
+               </main>
+               <div className="booking-footer">
                     <div>
                          {formData.name && (
-                              <p className="mx-auto max-w-112.5 px-4 py-2 text-sm text-gray-600">
+                              <p className="booking-summary">
                                    Agendamento para {formData.name.toLocaleUpperCase()}
                                    {formData.date && formData.hour !== null
                                         ? ` em ${formData.date.toLocaleDateString("pt-BR")} às ${String(formData.hour).padStart(2, "0")}:00`
@@ -158,7 +166,7 @@ export function Stage02() {
                               type="button"
                               onClick={handleSubmit}
                               disabled={isSubmitting || formData.date === null || formData.hour === null}
-                              className="p-3 px-5 bg-[#0052A1] rounded-2xl w-full text-white disabled:cursor-not-allowed disabled:opacity-60"
+                              className="button button--primary w-full"
                          >
                               {isSubmitting ? "Salvando..." : "Salvar"}
                          </button>

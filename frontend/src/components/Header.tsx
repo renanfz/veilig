@@ -1,9 +1,13 @@
 export function Header() {
-     return (
-          <header className="flex bg-[#0052A1] p-2 text-2xl mx-auto justify-center ">
-               <img src="/public/logo-veilig.png" alt="logo veilig" width={150} />
-               {/* <p className="font-medium text-center">Veilig</p> */}
-
-          </header>
-     )
+  return (
+    <header className="site-header">
+      <div className="site-header__inner">
+        <img
+          src="/logo-veilig.png"
+          alt="Veilig"
+          className="site-header__logo"
+        />
+      </div>
+    </header>
+  )
 }

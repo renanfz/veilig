@@ -1,18 +1,42 @@
-import { useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import { Header } from "../components/Header"
 import { useContractForm } from "../context/ContractFormContext"
 
+interface BookingDetails {
+     date: string
+     hour: number
+     plate: string
+}
+
+function isBookingDetails(value: unknown): value is BookingDetails {
+     return (
+          typeof value === "object" &&
+          value !== null &&
+          "date" in value &&
+          typeof value.date === "string" &&
+          "hour" in value &&
+          typeof value.hour === "number" &&
+          "plate" in value &&
+          typeof value.plate === "string"
+     )
+}
+
 export function Feedback() {
      const { formData } = useContractForm()
+     const location = useLocation()
      const navigate = useNavigate()
+     const bookingDetails = isBookingDetails(location.state) ? location.state : null
+     const date = bookingDetails?.date ?? formData.date?.toLocaleDateString("pt-BR") ?? "—"
+     const hour = bookingDetails?.hour ?? formData.hour
+     const plate = bookingDetails?.plate ?? formData.plate
 
      return (
           <>
                <Header />
-               <main className="mx-auto flex max-w-150 flex-col items-center px-5 py-12 text-center">
+               <main className="page-shell page-shell--narrow flex flex-col items-center text-center mt-15">
                     <div
                          aria-hidden="true"
-                         className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-green-100 text-green-700"
+                         className="success-mark"
                     >
                          <svg viewBox="0 0 24 24" className="h-10 w-10" fill="none">
                               <path
@@ -24,35 +48,35 @@ export function Feedback() {
                               />
                          </svg>
                     </div>
-                    <h1 className="text-2xl font-semibold text-gray-900">
+                    <h1 className="page-title">
                          Reserva realizada com sucesso!
                     </h1>
-                    <p className="mt-2 text-gray-600">
+                    <p className="page-description">
                          Confira os detalhes:
                     </p>
 
                     <section
                          aria-label="Detalhes da reserva"
-                         className="mt-8 w-full rounded-2xl border border-gray-200 bg-white p-5 text-left"
+                         className="surface-card details-card mt-8"
                     >
                          <dl className="space-y-3 text-gray-700">
-                              <div className="flex justify-between gap-4">
-                                   <dt className="text-gray-500">Data</dt>
-                                   <dd className="font-medium">
-                                        {formData.date?.toLocaleDateString("pt-BR") ?? "—"}
+                              <div className="detail-row">
+                                   <dt className="detail-label">Data</dt>
+                                   <dd className="detail-value">
+                                        {date}
                                    </dd>
                               </div>
-                              <div className="flex justify-between gap-4">
-                                   <dt className="text-gray-500">Horário</dt>
-                                   <dd className="font-medium">
-                                        {formData.hour !== null
-                                             ? `${String(formData.hour).padStart(2, "0")}:00`
+                              <div className="detail-row">
+                                   <dt className="detail-label">Horário</dt>
+                                   <dd className="detail-value">
+                                        {hour !== null
+                                             ? `${String(hour).padStart(2, "0")}:00`
                                              : "—"}
                                    </dd>
                               </div>
-                              <div className="flex justify-between gap-4">
-                                   <dt className="text-gray-500">Placa</dt>
-                                   <dd className="font-medium">{formData.plate || "—"}</dd>
+                              <div className="detail-row">
+                                   <dt className="detail-label">Placa</dt>
+                                   <dd className="detail-value">{plate || "—"}</dd>
                               </div>
                          </dl>
                     </section>
@@ -61,14 +85,14 @@ export function Feedback() {
                          <button
                               type="button"
                               onClick={() => navigate("/minhas-reservas")}
-                              className="min-h-11 flex-1 rounded-xl px-5 py-3 font-semibold text-[#0052A1] transition hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052A1]"
+                              className="button button--quiet flex-1"
                          >
                               Ver minhas reservas
                          </button>
                          <button
                               type="button"
                               onClick={() => navigate("/")}
-                              className="min-h-11 flex-1 rounded-xl bg-[#0052A1] px-5 py-3 font-medium text-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052A1]"
+                              className="button button--primary flex-1"
                          >
                               Voltar ao início
                          </button>
