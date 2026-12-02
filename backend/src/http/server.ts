@@ -4,22 +4,17 @@ import bookingRoutes from '../routes/booking.route';
 import motoRoutes from '../routes/moto.route';
 
 const app = Fastify({ logger: true });
-const port = 3333
-
-//
 
 await app.register(cors, {
-  origin: ['http://localhost:5174', 'http://localhost:5173'],
+  origin: ['http://localhost:5174', 'http://localhost:5173', ...(process.env.FRONT_URL ? [process.env.FRONT_URL] : [])],
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']
 })
 
-//
+app.register(bookingRoutes);
+app.register(motoRoutes);
+app.get('/health', async () => ({ status: 'ok' }));
 
-app.register(bookingRoutes, motoRoutes)
-
-//
-
-app.listen({ port }).then(() => {
-  console.log('HTTP server running!')
-})
-
+await app.listen({
+  port: Number(process.env.PORT) || 3000,
+  host: '0.0.0.0',
+});

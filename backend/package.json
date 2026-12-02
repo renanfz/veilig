@@ -2,10 +2,13 @@
   "name": "veilig",
   "version": "1.0.0",
   "description": "",
+  "engines": {"node": ">=22"},
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch src/http/server.ts",
     "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "tsx src/http/server.ts",
+    "build": "cd backend && npm install",
     "test:concurrency": "node scripts/concurrency-test.mjs",
     "contract:emit": "prisma contract emit",
     "studio": "node -e \"require('dotenv').config(); require('child_process').execSync('npx prisma@prev studio --url ' + process.env.DATABASE_URL, { cwd: '..', stdio: 'inherit' })\""
@@ -18,13 +21,13 @@
     "@fastify/cors": "^11.4.3",
     "@prisma/orm-postgres": "^8.0.0-rc.23",
     "dotenv": "^18.0.10",
-    "fastify": "^5.12.8"
+    "fastify": "^5.12.8",
+    "tsx": "^4.23.15"
   },
   "devDependencies": {
     "@prisma/cli-engine": "^0.9.0",
     "@types/node": "^26.6.6",
     "prisma": "^8.0.0-rc.33",
-    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
 }
