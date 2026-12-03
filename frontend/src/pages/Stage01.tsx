@@ -23,7 +23,7 @@ export const Stage01 = () => {
      const { data: motos = [], isLoading: loadingMotos, error: motosError } = useQuery<Moto[]>({
           queryKey: ['motos'],
           queryFn: async () => {
-               const response = await fetch('http://localhost:3333/motos')
+               const response = await fetch(`${import.meta.env.VITE_API_URL}/motos`)
 
                if (!response.ok) {
                     throw new Error('Erro ao buscar motos')

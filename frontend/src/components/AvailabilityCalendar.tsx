@@ -132,7 +132,7 @@ export function AvailabilityCalendar({
 
       try {
         const response = await fetch(
-          `http://localhost:3333/dealerships/${dealershipId}/availability?date=${selectedDate}`,
+          `${import.meta.env.VITE_API_URL}/dealerships/${dealershipId}/availability?date=${selectedDate}`,
           { signal: controller.signal },
         )
         let payload: unknown

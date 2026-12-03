@@ -97,7 +97,7 @@ export function MyBookings() {
      } = useQuery<BookingSummary[]>({
           queryKey: ["bookings"],
           queryFn: async () => {
-               const response = await fetch("http://localhost:3333/bookings")
+               const response = await fetch(`${import.meta.env.VITE_API_URL}/bookings`)
 
                if (!response.ok) {
                     throw new Error("Não foi possível carregar as reservas.")
@@ -138,7 +138,7 @@ export function MyBookings() {
 
           try {
                const response = await fetch(
-                    `http://localhost:3333/agendamentos/${booking.id}`,
+                    `${import.meta.env.VITE_API_URL}/agendamentos/${booking.id}`,
                     { method: "PATCH" },
                )
                const result: unknown = await response.json()
