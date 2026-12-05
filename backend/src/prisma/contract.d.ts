@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'3f28ebd7bb13fcc22a1d11fac6977f10307a069551aa5d3a1f9da333d79e4a07'>;
+  StorageHashBase<'ede6641b98e475d26e735975d28be7140094489138402a7626861cd945c45c9c'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -356,6 +356,7 @@ export namespace Models {
     name: FieldOutputTypes['public']['Booking']['name'];
     phone: FieldOutputTypes['public']['Booking']['phone'];
     plate: FieldOutputTypes['public']['Booking']['plate'];
+    sessionId: FieldOutputTypes['public']['Booking']['sessionId'];
     status: FieldOutputTypes['public']['Booking']['status'];
     dealership: public_Dealership;
     moto: public_Moto;
@@ -470,6 +471,12 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly sessionId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly status: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
@@ -497,9 +504,9 @@ type ContractBase = Omit<
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'booking_active_slot_099b324b';
+                  readonly name: 'booking_active_slot_6b68238e';
                   readonly prefix: 'booking_active_slot';
-                  readonly columns: readonly ['dealershipId', 'date', 'hour'];
+                  readonly columns: readonly ['sessionId', 'dealershipId', 'date', 'hour'];
                   readonly where: '("status" = \'ATIVO\')';
                   readonly unique: true;
                 },
@@ -667,6 +674,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly sessionId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly status: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -709,6 +720,7 @@ type ContractBase = Omit<
                 readonly name: { readonly column: 'name' };
                 readonly phone: { readonly column: 'phone' };
                 readonly plate: { readonly column: 'plate' };
+                readonly sessionId: { readonly column: 'sessionId' };
                 readonly status: { readonly column: 'status' };
               };
             };

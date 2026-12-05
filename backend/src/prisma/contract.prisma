@@ -29,12 +29,13 @@ model Moto {
 
 model Booking {
   id             Int            @id @default(autoincrement())
+  sessionId      String        
   dealership     Dealership     @relation(fields: [dealershipId], references: [id])
   dealershipId   Int
   moto           Moto           @relation(fields: [motoId], references: [id])
   motoId         Int
   inspectionType InspectionType
-  date           Date     
+  date           Date
   hour           Int
   name           String
   phone          String
@@ -42,7 +43,6 @@ model Booking {
   status         BookingStatus  @default(ATIVO)
   createdAt      DateTime       @default(now())
 
-  @@index([dealershipId, date, hour], unique: true, where: sql`("status" = 'ATIVO')`, name: "booking_active_slot")
+  @@index([sessionId, dealershipId, date, hour], unique: true, where: sql`("status" = 'ATIVO')`, name: "booking_active_slot")
   @@check(expression: sql`"hour" BETWEEN 8 AND 17`, name: "booking_hour_range")
-  // A unicidade (dealershipId + date + hour, só ATIVO) vai na migração em SQL.
 }

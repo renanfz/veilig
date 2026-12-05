@@ -143,6 +143,13 @@
                   "kind": "scalar"
                 }
               },
+              "sessionId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "status": {
                 "nullable": false,
                 "type": {
@@ -222,6 +229,9 @@
                 },
                 "plate": {
                   "column": "plate"
+                },
+                "sessionId": {
+                  "column": "sessionId"
                 },
                 "status": {
                   "column": "status"
@@ -436,6 +446,11 @@
                   "dataType": "pg/text",
                   "nullable": false
                 },
+                "sessionId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "status": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -511,11 +526,12 @@
                 },
                 {
                   "columns": [
+                    "sessionId",
                     "dealershipId",
                     "date",
                     "hour"
                   ],
-                  "name": "booking_active_slot_099b324b",
+                  "name": "booking_active_slot_6b68238e",
                   "prefix": "booking_active_slot",
                   "unique": true,
                   "where": "(\"status\" = 'ATIVO')"
@@ -627,7 +643,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "3f28ebd7bb13fcc22a1d11fac6977f10307a069551aa5d3a1f9da333d79e4a07"
+    "storageHash": "ede6641b98e475d26e735975d28be7140094489138402a7626861cd945c45c9c"
   },
   "capabilities": {
     "postgres": {

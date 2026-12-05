@@ -1,0 +1,180 @@
+[
+  {
+    "id": "dropIndex.Booking.booking_active_slot_099b324b",
+    "label": "Drop index \"booking_active_slot_099b324b\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "booking_active_slot_099b324b",
+        "table": "Booking"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"booking_active_slot_099b324b\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"booking_active_slot_099b324b\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"booking_active_slot_099b324b\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop index \"booking_active_slot_099b324b\"",
+        "sql": "DROP INDEX \"public\".\"booking_active_slot_099b324b\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"booking_active_slot_099b324b\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"booking_active_slot_099b324b\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"booking_active_slot_099b324b\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.Booking.sessionId",
+    "label": "Add column sessionId to Booking",
+    "summary": "Adds column sessionId to table Booking",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Booking"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"sessionId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Booking",
+          "sessionId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"sessionId\" on \"Booking\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"sessionId\"",
+        "sql": "ALTER TABLE \"public\".\"Booking\" ADD COLUMN \"sessionId\" text DEFAULT ('') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"sessionId\"",
+        "sql": "ALTER TABLE \"public\".\"Booking\" ALTER COLUMN \"sessionId\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"sessionId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Booking",
+          "sessionId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"sessionId\" on \"Booking\""
+        }
+      },
+      {
+        "description": "verify column \"sessionId\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Booking",
+          "sessionId",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"sessionId\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "Booking",
+          "sessionId"
+        ]
+      },
+      {
+        "description": "verify column \"sessionId\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Booking",
+          "sessionId",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Booking.booking_active_slot_6b68238e",
+    "label": "Create index \"booking_active_slot_6b68238e\" on \"Booking\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "booking_active_slot_6b68238e",
+        "table": "Booking"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"booking_active_slot_6b68238e\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"booking_active_slot_6b68238e\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"booking_active_slot_6b68238e\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"booking_active_slot_6b68238e\"",
+        "sql": "CREATE UNIQUE INDEX \"booking_active_slot_6b68238e\" ON \"public\".\"Booking\" (\"sessionId\", \"dealershipId\", \"date\", \"hour\") WHERE ((\"status\" = 'ATIVO'))",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"booking_active_slot_6b68238e\" exists on \"Booking\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"booking_active_slot_6b68238e\"",
+          "i",
+          "I",
+          "\"public\".\"Booking\"",
+          "btree",
+          "[\"sessionId\",\"dealershipId\",\"date\",\"hour\"]"
+        ]
+      }
+    ]
+  }
+]
