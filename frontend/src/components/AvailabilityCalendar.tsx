@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
+import { apiFetch } from "../service/session"
 
 export interface AvailabilitySuccessResponse {
   success: true
@@ -131,8 +132,8 @@ export function AvailabilityCalendar({
       setSelectedHour(null)
 
       try {
-        const response = await fetch(
-          `${import.meta.env.VITE_API_URL}/dealerships/${dealershipId}/availability?date=${selectedDate}`,
+        const response = await apiFetch(
+          `/dealerships/${dealershipId}/availability?date=${selectedDate}`,
           { signal: controller.signal },
         )
         let payload: unknown

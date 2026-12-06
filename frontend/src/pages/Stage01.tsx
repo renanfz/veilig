@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query"
 import { useNavigate } from "react-router-dom"
 import { useContractForm } from "../context/ContractFormContext"
 import type { Moto } from "../types"
+import { apiFetch } from "../service/session"
 
 export const Stage01 = () => {
      const { formData, updateFormData, resetFormData } = useContractForm()
@@ -23,7 +24,7 @@ export const Stage01 = () => {
      const { data: motos = [], isLoading: loadingMotos, error: motosError } = useQuery<Moto[]>({
           queryKey: ['motos'],
           queryFn: async () => {
-               const response = await fetch(`${import.meta.env.VITE_API_URL}/motos`)
+               const response = await apiFetch("/motos")
 
                if (!response.ok) {
                     throw new Error('Erro ao buscar motos')

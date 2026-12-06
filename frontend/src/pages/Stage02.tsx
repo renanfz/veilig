@@ -3,6 +3,7 @@ import { Header } from "../components/Header"
 import { AvailabilityCalendar } from "../components/AvailabilityCalendar"
 import { useNavigate } from "react-router-dom"
 import { useContractForm } from "../context/ContractFormContext"
+import { apiFetch } from "../service/session"
 
 interface BookingPayload {
      date: string
@@ -70,7 +71,7 @@ export function Stage02() {
           setIsSubmitting(true)
 
           try {
-               const response = await fetch(`${import.meta.env.VITE_API_URL}/agenda`, {
+               const response = await apiFetch("/agenda", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(payload),

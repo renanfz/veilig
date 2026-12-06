@@ -11,11 +11,12 @@ import { availableMemory } from 'node:process'
 //
 export default async function bookingRoutes(app: FastifyInstance) {
 
-     app.get('/bookings', async (_req, res) => {
+     app.get('/bookings', async (req, res) => {
 
           try {
                const bookings = await db.orm.public.Booking
-                    .select('id', 'date', 'hour', 'inspectionType', 'plate', 'status')
+                    .where({ sessionId: req.sessionId })
+                    .select('id', 'date', 'hour', 'inspectionType', 'plate', 'status', 'sessionId')
                     .include('moto', (moto) => moto.select('name'))
                     .include('dealership', (dealership) => dealership.select('name'))
                     .all()
@@ -54,7 +55,7 @@ export default async function bookingRoutes(app: FastifyInstance) {
                     })
                }
 
-               // CONFIRMAR a sintaxe: copie o padrão da sua rota de criar
+               
                const dealership = await db.orm.public.Dealership.where({ id }).first()
 
                if (!dealership) {
@@ -65,7 +66,7 @@ export default async function bookingRoutes(app: FastifyInstance) {
                }
 
                const bookings = await db.orm.public.Booking.where({
-                    dealershipId: id, date, status: 'ATIVO'
+                    dealershipId: id, date, status: 'ATIVO', sessionId: req.sessionId
                }).select('hour').all()
 
                const occupied = bookings.map(b => b.hour)
@@ -100,6 +101,7 @@ export default async function bookingRoutes(app: FastifyInstance) {
                } = req.body
 
                const newBooking = await db.orm.public.Booking.create({
+                    sessionId: req.sessionId,
                     date,
                     hour,
                     dealershipId: Number(dealershipId),
@@ -143,7 +145,8 @@ export default async function bookingRoutes(app: FastifyInstance) {
                }
 
                const itemChanged = await db.orm.public.Booking.where({
-                    id: id
+                    id: id,
+                    sessionId: req.sessionId
                }).update({ status: 'CANCELADO' })
 
                if (itemChanged === null) {

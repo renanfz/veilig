@@ -3,6 +3,7 @@ import { useRef, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { Header } from "../components/Header"
 import type { BookingStatus, InspectionType } from "../types"
+import { apiFetch } from "../service/session"
 
 interface BookingSummary {
      id: number
@@ -97,7 +98,7 @@ export function MyBookings() {
      } = useQuery<BookingSummary[]>({
           queryKey: ["bookings"],
           queryFn: async () => {
-               const response = await fetch(`${import.meta.env.VITE_API_URL}/bookings`)
+               const response = await apiFetch("/bookings")
 
                if (!response.ok) {
                     throw new Error("Não foi possível carregar as reservas.")
@@ -137,8 +138,8 @@ export function MyBookings() {
           setCancelingBookingIds(new Set(cancelingBookingIdsRef.current))
 
           try {
-               const response = await fetch(
-                    `${import.meta.env.VITE_API_URL}/agendamentos/${booking.id}`,
+               const response = await apiFetch(
+                    `/agendamentos/${booking.id}`,
                     { method: "PATCH" },
                )
                const result: unknown = await response.json()
