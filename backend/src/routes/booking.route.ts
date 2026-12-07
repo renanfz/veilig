@@ -117,13 +117,21 @@ export default async function bookingRoutes(app: FastifyInstance) {
                     data: newBooking
                })
 
-          } catch (error: any) {
-               app.log.error(error)
+          } catch (error: unknown) {
+               req.log.error({ err: error })
 
-               if (error.sqlState == 23505) {
+               if (
+                    typeof error === 'object' &&
+                    error !== null &&
+                    'sqlState' in error &&
+                    error.sqlState === '23505' &&
+                    'constraint' in error &&
+                    typeof error.constraint === 'string' &&
+                    error.constraint.startsWith('booking_active_slot')
+               ) {
                     return res.code(409).send({
                          success: false,
-                         message: 'Ops! Esse horário foi preenchido agora mesmo'
+                         message: 'Este horário já foi reservado para esta sessão.'
                     })
                }
 
