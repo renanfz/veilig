@@ -33,12 +33,12 @@ export function Feedback() {
      return (
           <>
                <Header />
-               <main className="page-shell page-shell--narrow flex flex-col items-center text-center mt-15">
+               <main className="page-shell page-shell--center">
                     <div
                          aria-hidden="true"
                          className="success-mark"
                     >
-                         <svg viewBox="0 0 24 24" className="h-10 w-10" fill="none">
+                         <svg viewBox="0 0 24 24" className="icon icon--lg" fill="none">
                               <path
                                    d="m5 12.5 4.5 4.5L19 7"
                                    stroke="currentColor"
@@ -57,9 +57,9 @@ export function Feedback() {
 
                     <section
                          aria-label="Detalhes da reserva"
-                         className="surface-card details-card mt-8"
+                         className="surface-card details-card"
                     >
-                         <dl className="space-y-3 text-gray-700">
+                         <dl className="detail-list">
                               <div className="detail-row">
                                    <dt className="detail-label">Data</dt>
                                    <dd className="detail-value">
@@ -81,18 +81,18 @@ export function Feedback() {
                          </dl>
                     </section>
 
-                    <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row">
+                    <div className="action-row">
                          <button
                               type="button"
                               onClick={() => navigate("/minhas-reservas")}
-                              className="button button--quiet flex-1"
+                              className="button button--secondary"
                          >
                               Ver minhas reservas
                          </button>
                          <button
                               type="button"
                               onClick={() => navigate("/")}
-                              className="button button--primary flex-1"
+                              className="button button--primary"
                          >
                               Voltar ao início
                          </button>

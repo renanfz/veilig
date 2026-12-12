@@ -208,7 +208,7 @@ export function AvailabilityCalendar({
               aria-label="Mês anterior"
               className="icon-button"
             >
-              <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5">
+              <svg aria-hidden="true" viewBox="0 0 20 20" className="icon">
                 <path
                   d="m12.5 4.5-5 5.5 5 5.5"
                   fill="none"
@@ -228,7 +228,7 @@ export function AvailabilityCalendar({
               aria-label="Próximo mês"
               className="icon-button"
             >
-              <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5">
+              <svg aria-hidden="true" viewBox="0 0 20 20" className="icon">
                 <path
                   d="m7.5 4.5 5 5.5-5 5.5"
                   fill="none"
@@ -309,7 +309,7 @@ export function AvailabilityCalendar({
             <div
               role="status"
               aria-live="polite"
-              className="flex min-h-20 items-center justify-center gap-3 text-sm text-gray-600"
+              className="state-inline"
             >
               <span aria-hidden="true" className="loading-spinner" />
               Buscando horários...
@@ -322,11 +322,11 @@ export function AvailabilityCalendar({
               {errorMessage}
             </p>
           ) : availableHours.length === 0 ? (
-            <p className="py-3 text-center text-sm text-gray-600">
+            <p className="state-text">
               Sem horários neste dia. Tente outra data.
             </p>
           ) : (
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+            <div className="slot-grid">
               {availableHours.map((hour) => {
                 const isSelected = selectedHour === hour
 

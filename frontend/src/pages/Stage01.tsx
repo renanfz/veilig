@@ -119,7 +119,7 @@ export const Stage01 = () => {
                                    name="placa"
                                    type="text"
                                    placeholder="ABC1D23"
-                                   className="field uppercase"
+                                   className="field field--upper"
                                    value={formData.plate}
                                    onChange={(event) => {
                                         updateFormData({ plate: maskLicensePlate(event.target.value) })
@@ -211,8 +211,8 @@ export const Stage01 = () => {
                                    </button>
                               </div>
 
-                              <p className="my-4 text-center">
-                                   <a href="/minhas-reservas" className="text-sm text-gray-500 hover:underline">
+                              <p className="form-link">
+                                   <a href="/minhas-reservas" className="link-muted">
                                         Já agendou? Ver minhas reservas →
                                    </a>
                               </p>

@@ -180,7 +180,7 @@ export function MyBookings() {
                               aria-label="Voltar ao início"
                               className="back-button"
                          >
-                              <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5">
+                              <svg aria-hidden="true" viewBox="0 0 20 20" className="icon">
                                    <path
                                         d="m12.5 4.5-5 5.5 5 5.5"
                                         fill="none"
@@ -202,7 +202,7 @@ export function MyBookings() {
                               <svg
                                    aria-hidden="true"
                                    viewBox="0 0 24 24"
-                                   className="h-5 w-5"
+                                   className="icon"
                                    fill="none"
                               >
                                    <rect
@@ -229,7 +229,7 @@ export function MyBookings() {
                                    type="month"
                                    value={selectedDate}
                                    onChange={(event) => setSelectedDate(event.target.value)}
-                                   className="field flex-1"
+                                   className="field"
                               />
                               {selectedDate && (
                                    <button
@@ -246,7 +246,7 @@ export function MyBookings() {
                     {isLoading ? (
                          <div
                               role="status"
-                              className="flex flex-col items-center gap-3 py-16 text-sm text-gray-600"
+                              className="state-inline state-inline--col"
                          >
                               <span
                                    aria-hidden="true"
@@ -262,7 +262,7 @@ export function MyBookings() {
                               <button
                                    type="button"
                                    onClick={() => void refetch()}
-                                   className="button button--primary mt-4"
+                                   className="button button--primary"
                               >
                                    Tentar novamente
                               </button>
@@ -283,7 +283,7 @@ export function MyBookings() {
                                    <button
                                         type="button"
                                         onClick={() => navigate("/")}
-                                        className="button button--primary mt-6"
+                                        className="button button--primary"
                                    >
                                         Iniciar agendamento
                                    </button>
@@ -291,24 +291,24 @@ export function MyBookings() {
                                    <button
                                         type="button"
                                         onClick={() => setSelectedDate("")}
-                                        className="button button--quiet mt-6"
+                                        className="button button--secondary"
                                    >
                                         Limpar filtro
                                    </button>
                               )}
                          </section>
                     ) : (
-                         <ul className="space-y-4">
+                         <ul className="booking-list">
                               {visibleBookings.map((booking) => (
                                    <li
                                         key={booking.id}
                                         className="surface-card booking-card"
                                    >
                                         <article>
-                                             <div className="flex flex-wrap items-start justify-between gap-3">
+                                             <div className="booking-head">
                                                   <p className="booking-date">
                                                        {formatBookingDate(booking.date)}
-                                                       <span className="ml-2 booking-time">
+                                                       <span className="booking-time">
                                                             às {String(booking.hour).padStart(2, "0")}:00
                                                        </span>
                                                   </p>
@@ -328,19 +328,19 @@ export function MyBookings() {
                                              </h2>
                                              <dl className="booking-details">
                                                   <div>
-                                                       <dt className="text-gray-500">Concessionária</dt>
+                                                       <dt>Concessionária</dt>
                                                        <dd>
                                                             {booking.dealership.name}
                                                        </dd>
                                                   </div>
                                                   <div>
-                                                       <dt className="text-gray-500">Tipo de inspeção</dt>
+                                                       <dt>Tipo de inspeção</dt>
                                                        <dd>
                                                             {inspectionLabel(booking.inspectionType)}
                                                        </dd>
                                                   </div>
                                                   <div>
-                                                       <dt className="text-gray-500">Placa</dt>
+                                                       <dt>Placa</dt>
                                                        <dd>
                                                             {booking.plate}
                                                        </dd>
@@ -351,7 +351,7 @@ export function MyBookings() {
                                                        type="button"
                                                        onClick={() => void cancelBooking(booking)}
                                                        disabled={cancelingBookingIds.has(booking.id)}
-                                                       className="button button--danger mt-5"
+                                                       className="button button--danger"
                                                   >
                                                        {cancelingBookingIds.has(booking.id)
                                                             ? "Cancelando..."

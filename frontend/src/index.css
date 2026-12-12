@@ -1,73 +1,61 @@
 @import "tailwindcss";
 
 :root {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-  color: #242424;
-  background: #ffffff;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --bg: #FAF9F5; --surface: #FFFFFF; --surface-hover: rgba(20,20,19,0.04);
+  --text: #141413; --text-2: #5E5D59; --text-3: #8A8984;
+  --border: rgba(31,30,29,0.12); --border-strong: rgba(31,30,29,0.24);
+  --accent: #4276c9; --accent-hover: #B5573A; --on-accent: #FFFFFF;
+  --danger: #B42318; --success: #2F7D4F;
+  --font-ui: "Inter", system-ui, sans-serif;
+  --font-display: "Inter", Georgia, serif;
+  --fs-xs: 12px; --fs-sm: 14px; --fs-md: 16px; --fs-lg: 20px; --fs-xl: 19px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
+  --shadow-card: 0 1px 2px rgba(20,20,19,0.04), 0 4px 16px rgba(20,20,19,0.04);
 
-  --color-brand: #0052a1;
-  --color-brand-hover: #004481;
-  --color-brand-soft: #edf4fa;
-  --color-ink: #242424;
-  --color-muted: #6b6b68;
-  --color-line: #e7e7e5;
-  --color-subtle: #f7f7f6;
-  --color-danger: #a33b36;
-  --color-danger-soft: #fbf1f0;
-  --color-success: #287348;
-  --color-success-soft: #edf5ef;
-  --radius-control: 0.625rem;
-  --radius-panel: 0.875rem;
-  --shadow-panel: 0 1px 2px rgb(20 20 20 / 4%);
+  /* derivados dos tokens acima (dimensões fixas de componentes) */
+  --accent-ring: rgba(201,100,66,0.18);
+  --danger-soft: rgba(180,35,24,0.08);
+  --success-soft: rgba(47,125,79,0.08);
+  --control-h: 40px;
+  --icon: 20px;
+  --container: 640px;
+  --transition: 150ms ease;
 }
 
 @layer base {
   html {
     min-width: 320px;
-    scrollbar-width: thin;
-    scrollbar-color: #d3d3d0 transparent;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     min-width: 320px;
     margin: 0;
-    color: var(--color-ink);
-    background: #ffffff;
-    font-size: 15px;
-    line-height: 1.55;
+    color: var(--text);
+    background: var(--bg);
+    font-family: var(--font-ui);
+    font-size: var(--fs-sm);
+    font-weight: 400;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
   button,
   input,
   select {
     font: inherit;
+    color: inherit;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand);
-    outline-offset: 2px;
+    outline: none;
   }
 
-  html::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-
-  html::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  html::-webkit-scrollbar-thumb {
-    border-radius: 9999px;
-    background-color: #d3d3d0;
-  }
-
-  html::-webkit-scrollbar-thumb:hover {
-    background-color: #b6b6b2;
+  ::selection {
+    background: var(--accent-ring);
   }
 }
