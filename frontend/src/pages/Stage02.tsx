@@ -111,15 +111,15 @@ export function Stage02() {
      return (
           <>
                <Header></Header>
-               <main className="page-shell page-shell--booking -mt-2">
-                    <div className="page-header page-shell--narrow">
+               <main className="page-shell">
+                    <div className="page-header">
                          <button
                               type="button"
                               onClick={() => navigate("/")}
                               aria-label="Voltar para os dados"
                               className="back-button"
                          >
-                              <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5">
+                              <svg aria-hidden="true" viewBox="0 0 20 20" className="icon">
                                    <path
                                         d="m12.5 4.5-5 5.5 5 5.5"
                                         fill="none"
@@ -135,7 +135,7 @@ export function Stage02() {
 
 
                     {formData.dealershipId === null ? (
-                         <p role="alert" className="my-4 text-center text-sm text-gray-600">
+                         <p role="alert" className="state-text">
                               Preencha os dados da primeira etapa para escolher um horário.
                          </p>
                     ) : (
@@ -167,7 +167,7 @@ export function Stage02() {
                               type="button"
                               onClick={handleSubmit}
                               disabled={isSubmitting || formData.date === null || formData.hour === null}
-                              className="button button--primary w-full"
+                              className="button button--primary form-submit"
                          >
                               {isSubmitting ? "Salvando..." : "Salvar"}
                          </button>
