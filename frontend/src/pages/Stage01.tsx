@@ -1,11 +1,37 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Header } from "../components/Header"
 import { maskLicensePlate, maskPhone } from "../service/inputMasks"
 import { useQuery } from "@tanstack/react-query"
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { useContractForm } from "../context/ContractFormContext"
 import type { Moto } from "../types"
 import { apiFetch } from "../service/session"
+
+const LOADING_STAGES = [
+     { after: 0, message: "Carregando..." },
+     { after: 3000, message: "A primeira carga pode levar alguns segundos." },
+     { after: 8000, message: "Iniciando o servidor..." },
+]
+
+// Montado apenas enquanto loadingMotos é true: cada novo loading (ex.: retry)
+// remonta o componente e reinicia o estágio; os timers são limpos ao desmontar.
+const LoadingMessage = () => {
+     const [stage, setStage] = useState(0)
+
+     useEffect(() => {
+          const timers = LOADING_STAGES.slice(1).map((item, index) =>
+               window.setTimeout(() => setStage(index + 1), item.after),
+          )
+          return () => timers.forEach(window.clearTimeout)
+     }, [])
+
+     return (
+          <div role="status" aria-live="polite" className="state-inline">
+               <span aria-hidden="true" className="loading-spinner" />
+               <p>{LOADING_STAGES[stage].message}</p>
+          </div>
+     )
+}
 
 export const Stage01 = () => {
      const { formData, updateFormData, resetFormData } = useContractForm()
@@ -38,7 +64,7 @@ export const Stage01 = () => {
                <>
                     <Header />
                     <main className="page-shell">
-                         <p className="page-description">Carregando dados...</p>
+                         <LoadingMessage />
                     </main>
                </>
           )
@@ -212,9 +238,9 @@ export const Stage01 = () => {
                               </div>
 
                               <p className="form-link">
-                                   <a href="/minhas-reservas" className="link-muted">
+                                   <Link to="/minhas-reservas" className="link-muted">
                                         Já agendou? Ver minhas reservas →
-                                   </a>
+                                   </Link>
                               </p>
                          </footer>
                     </form>
