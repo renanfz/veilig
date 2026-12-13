@@ -31,6 +31,20 @@ interface CalendarDay {
 }
 
 const WEEKDAYS = ["D", "S", "T", "Q", "Q", "S", "S"]
+const MIN_LEAD_DAYS = 1
+
+function todayInSaoPaulo(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Sao_Paulo",
+  }).format(new Date())
+}
+
+function getMinBookableDate(): string {
+  const [year, month, day] = todayInSaoPaulo().split("-").map(Number)
+  return new Date(Date.UTC(year, month - 1, day + MIN_LEAD_DAYS))
+    .toISOString()
+    .slice(0, 10)
+}
 
 function formatLocalDate(date: Date): string {
   const year = date.getFullYear()
@@ -82,19 +96,26 @@ export function AvailabilityCalendar({
   initialDate,
   onSelectSlot,
 }: AvailabilityCalendarProps) {
-  const [selectedDate, setSelectedDate] = useState(
-    () => initialDate ?? formatLocalDate(new Date()),
+  const [selectedDate, setSelectedDate] = useState(() =>
+    initialDate && initialDate >= getMinBookableDate()
+      ? initialDate
+      : getMinBookableDate(),
   )
   const [selectedHour, setSelectedHour] = useState<number | null>(null)
   const [availableHours, setAvailableHours] = useState<number[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [visibleMonth, setVisibleMonth] = useState(() => {
-    const date = parseLocalDate(initialDate ?? formatLocalDate(new Date()))
+    const date = parseLocalDate(
+      initialDate && initialDate >= getMinBookableDate()
+        ? initialDate
+        : getMinBookableDate(),
+    )
     return new Date(date.getFullYear(), date.getMonth(), 1)
   })
 
-  const today = formatLocalDate(new Date())
+  const today = todayInSaoPaulo()
+  const minDate = getMinBookableDate()
   const selectedDateValue = parseLocalDate(selectedDate)
   const monthLabel = new Intl.DateTimeFormat("pt-BR", {
     month: "long",
@@ -127,6 +148,12 @@ export function AvailabilityCalendar({
     const controller = new AbortController()
 
     async function loadAvailability() {
+      if (selectedDate < minDate) {
+        setAvailableHours([])
+        setIsLoading(false)
+        return
+      }
+
       setIsLoading(true)
       setErrorMessage(null)
       setSelectedHour(null)
@@ -180,7 +207,7 @@ export function AvailabilityCalendar({
     void loadAvailability()
 
     return () => controller.abort()
-  }, [dealershipId, selectedDate])
+  }, [dealershipId, selectedDate, minDate])
 
   function changeMonth(offset: number) {
     setVisibleMonth(
@@ -261,7 +288,7 @@ export function AvailabilityCalendar({
                 return <div key={`empty-${index}`} role="gridcell" />
               }
 
-              const isPast = day.date < today
+              const isPast = day.date < minDate
               const isSelected = day.date === selectedDate
               const isToday = day.date === today
 
