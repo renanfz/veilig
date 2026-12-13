@@ -4,7 +4,7 @@ import type { FastifyInstance } from 'fastify'
 import { db } from '../prisma/db'
 import { Booking } from '../types'
 import { SLOTS } from '../config/slots'
-import { validDate } from '../utils/defs'
+import { validDate, minBookableDate } from '../utils/defs'
 import { availableMemory } from 'node:process'
 
 
@@ -99,6 +99,13 @@ export default async function bookingRoutes(app: FastifyInstance) {
                     phone,
                     plate
                } = req.body
+
+                if (typeof date !== 'string' || !validDate(date) || date < minBookableDate()) {
+                     return res.code(400).send({
+                          success: false,
+                          message: 'Agendamentos só podem ser feitos a partir de amanhã.'
+                     })
+                }
 
                const newBooking = await db.orm.public.Booking.create({
                     sessionId: req.sessionId,

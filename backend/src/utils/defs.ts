@@ -26,3 +26,17 @@ export function validDate(date: string) {
 
      return data >= hoje;
 }
+
+// Antecedência mínima (em dias) para agendar. 1 = a partir de amanhã.
+export const MIN_LEAD_DAYS = 1;
+
+// "Hoje" no fuso de Brasília, como texto AAAA-MM-DD (independe do fuso do servidor).
+export function todayInSaoPaulo(now: Date = new Date()): string {
+     return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(now);
+}
+
+// Menor data agendável (AAAA-MM-DD) = hoje + MIN_LEAD_DAYS, por aritmética em UTC puro.
+export function minBookableDate(now: Date = new Date()): string {
+     const [y, m, d] = todayInSaoPaulo(now).split('-').map(Number);
+     return new Date(Date.UTC(y, m - 1, d + MIN_LEAD_DAYS)).toISOString().slice(0, 10);
+}
