@@ -64,9 +64,16 @@ React · Node.js · Fastify · PostgreSQL · Prisma 8
 - Sem login: isolamento por `sessionId` anônimo, para o recrutador testar sem cadastro
 - Fora do escopo: login, serviços complementares e painel da concessionária
 
+
+
 ## Rodando localmente
 
-Clone o repositório e configure a `DATABASE_URL` no `.env` da API.
+Clone o repositório e crie o arquivo `backend/.env`:
+
+```env
+DATABASE_URL="postgresql://USUARIO:SENHA@HOST:5432/BANCO"
+PORT=3333
+```
 
 ```bash
 # API
@@ -76,7 +83,13 @@ npx prisma db migrate
 npm run dev
 ```
 
-A migração cria só as tabelas. Em um banco novo, cadastre as concessionárias e as motos antes de agendar (por exemplo, pelo TablePlus, DBeaver)
+A migração cria só as tabelas. Em um banco novo, cadastre as concessionárias e as motos antes de agendar (por exemplo, pelo TablePlus ou DBeaver).
+
+Crie também o arquivo `frontend/.env`, com a URL da API:
+
+```env
+VITE_API_URL="http://localhost:3333"
+```
 
 ```bash
 # Front (em outro terminal, a partir da raiz)
@@ -84,6 +97,7 @@ cd frontend
 npm install
 npm run dev
 ```
+
 
 ## Teste de concorrência
 
