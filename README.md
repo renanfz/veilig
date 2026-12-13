@@ -11,10 +11,10 @@ A API usa o plano gratuito do Render, então a primeira requisição pode demora
 
 ## Telas
 
-<p>
-  <img src="docs/images/formulario.png" width="23%" alt="Formulário de agendamento">
-  <img src="docs/images/calendario.png" width="23%" alt="Calendário com horários">
-  <img src="docs/images/reservas.png" width="23%" alt="Minhas reservas">
+<p align="center">
+  <img src="docs/images/formulario.png" width="250" alt="Formulário de agendamento">
+  <img src="docs/images/calendario.png" width="250" alt="Calendário com horários">
+  <img src="docs/images/reservas.png" width="250" alt="Minhas reservas">
 </p>
 
 ## O problema
@@ -27,7 +27,7 @@ simultâneas passam na verificação e ambas inserem. O Veilig resolve isso no b
   e o histórico é preservado
 - A API só captura a violação da constraint e responde `409 Conflict`
 
-<img src="docs/images/conflito2.png" width="50%" alt="Duas abas tentando o mesmo horário: uma confirma e a outra recebe o erro">
+<img src="docs/images/conflito2.png" width="53%" alt="Duas abas tentando o mesmo horário: uma confirma e a outra recebe o erro">
 
 *Duas abas na mesma sessão tentando o mesmo horário: só a primeira consegue.*
 
