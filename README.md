@@ -114,6 +114,6 @@ Resultado esperado: 1 sucesso e 9 respostas `409 Conflict`.
 | Método | Rota                                      | Descrição                                               |
 |--------|-------------------------------------------|---------------------------------------------------------|
 | POST   | `/agenda`                                 | Cria agendamento (409 se o horário já estiver ocupado)  |
-| GET    | `/bookings`                               | Lista agendamentos                                      |
-| PATCH  | `/agendamentos/:id`                       | Altera o status                                         |
+| GET    | `/bookings`                               | Lista todos os agendamentos da sessão                   |
+| PATCH  | `/agendamentos/:id`                       | Altera o status da reserva                              |
 | GET    | `/dealerships/:dealershipId/availability` | Lista horários disponíveis pelo ID da concessionária    |
