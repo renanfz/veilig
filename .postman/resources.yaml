@@ -1,7 +1,0 @@
-# Use this workspace to collaborate
-workspace:
-  id: c2b1613b-a2c7-456f-af88-ca74edaac18e
-
-localResources:
-  environments:
-    - ../backend/postman/environments/New Environment.environment.yaml
